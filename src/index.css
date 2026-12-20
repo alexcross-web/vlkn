@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Russo One", Georgia, "Times New Roman", serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #150c31;
+  color: #f8fafc;
+  font-family:
+    "Rubik", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- фоновые лучи, как на афише казино ---------- */
+.sunburst {
+  position: absolute;
+  left: 50%;
+  top: -35%;
+  width: 190vmax;
+  height: 190vmax;
+  translate: -50% 0;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(236, 72, 153, 0.11) 0deg 6deg,
+    transparent 6deg 16deg,
+    rgba(56, 189, 248, 0.1) 16deg 22deg,
+    transparent 22deg 34deg,
+    rgba(168, 85, 247, 0.12) 34deg 41deg,
+    transparent 41deg 52deg
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 68%);
+  mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 68%);
+  animation: sunburstSpin 110s linear infinite;
+}
+
+@keyframes sunburstSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- парящие монеты и искры на фоне ---------- */
+.float-coin {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #fff6c2, #fbbf24 45%, #b45309 100%);
+  box-shadow:
+    0 0 14px rgba(251, 191, 36, 0.75),
+    inset 0 0 6px rgba(255, 255, 255, 0.55),
+    inset 0 0 0 3px rgba(180, 83, 9, 0.65);
+  animation: floatCoin 7s ease-in-out infinite;
+  opacity: 0.85;
+}
+
+@keyframes floatCoin {
+  0% {
+    transform: translateY(0) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotateY(180deg);
+  }
+  100% {
+    transform: translateY(0) rotateY(360deg);
+  }
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 9px 2px rgba(255, 255, 255, 0.8);
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.55);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* ---------- логотипные заголовки ---------- */
+.title-gold {
+  background: linear-gradient(180deg, #fff7d6 0%, #fde68a 28%, #fbbf24 55%, #f59e0b 72%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(76, 29, 149, 0.6)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65))
+    drop-shadow(0 0 36px rgba(251, 191, 36, 0.55));
+}
+
+.title-neon {
+  background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 40%, #38bdf8 70%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(30, 27, 75, 0.9)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.85))
+    drop-shadow(0 0 44px rgba(168, 85, 247, 0.55));
+}
+
+/* ---------- подсветка выигрышной ячейки ---------- */
+.cell-win {
+  animation: cellWin 0.9s ease-in-out infinite;
+  box-shadow:
+    inset 0 0 0 3px #fbbf24,
+    inset 0 0 18px rgba(251, 191, 36, 0.6),
+    0 0 22px rgba(251, 191, 36, 0.7);
+  background: rgba(251, 191, 36, 0.16);
+}
+
+@keyframes cellWin {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.45;
+    filter: brightness(1.35);
+  }
+}
+
+/* ---------- монеты ---------- */
+.coin {
+  position: absolute;
+  top: -8%;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #fff6c2, #fbbf24 45%, #b45309 100%);
+  box-shadow:
+    0 0 10px rgba(251, 191, 36, 0.8),
+    inset 0 0 6px rgba(255, 255, 255, 0.5);
+  animation-name: coinFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  pointer-events: none;
+}
+
+@keyframes coinFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotateY(0deg) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 0px), 112vh, 0) rotateY(1080deg) rotate(220deg);
+    opacity: 0.9;
+  }
+}
+
+/* ---------- неоновые заголовки ---------- */
+.neon-text {
+  text-shadow:
+    0 0 6px rgba(56, 189, 248, 0.9),
+    0 0 18px rgba(168, 85, 247, 0.8),
+    0 0 40px rgba(236, 72, 153, 0.6);
+}
+
+.neon-flicker {
+  animation: flicker 5.5s infinite;
+}
+
+@keyframes flicker {
+  0%,
+  92%,
+  100% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.45;
+  }
+  95% {
+    opacity: 0.9;
+  }
+  96% {
+    opacity: 0.3;
+  }
+  97% {
+    opacity: 1;
+  }
+}
+
+/* ---------- корпус автомата ---------- */
+.cabinet {
+  background:
+    linear-gradient(160deg, rgba(124, 58, 237, 0.35), rgba(14, 165, 233, 0.15) 45%, rgba(236, 72, 153, 0.3)),
+    linear-gradient(#1b1040, #150c31);
+  box-shadow:
+    0 0 0 2px rgba(251, 191, 36, 0.55),
+    0 0 0 10px rgba(124, 58, 237, 0.35),
+    0 30px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 70px rgba(147, 51, 234, 0.35);
+}
+
+.gold-frame {
+  background: linear-gradient(180deg, #fde68a, #f59e0b 45%, #b45309);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.btn-gold {
+  background: radial-gradient(circle at 50% 25%, #fff3b0, #fbbf24 40%, #d97706 75%, #92400e 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.8),
+    inset 0 -6px 12px rgba(120, 53, 15, 0.55),
+    0 10px 24px -6px rgba(245, 158, 11, 0.7),
+    0 0 30px rgba(251, 191, 36, 0.35);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(3px) scale(0.985);
+  box-shadow:
+    inset 0 2px 6px rgba(120, 53, 15, 0.5),
+    0 4px 12px -4px rgba(245, 158, 11, 0.6);
+}
+
+.spin-ready {
+  animation: readyPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes readyPulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.18);
+  }
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 45%, transparent 65%);
+  transform: translateX(-120%);
+  animation: sweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sweep {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.win-glow {
+  animation: winGlow 1.15s ease-in-out infinite;
+}
+
+@keyframes winGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(251, 191, 36, 0.85),
+      0 0 26px rgba(251, 191, 36, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px rgba(251, 191, 36, 1),
+      0 0 55px rgba(251, 191, 36, 0.8);
+  }
+}
+
+/* ---------- всплывающие панели ---------- */
+.pop-in {
+  animation: popIn 0.32s cubic-bezier(0.2, 1.4, 0.5, 1) both;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.86) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.25s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.float-up {
+  animation: floatUp 1.5s ease-out both;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1.06);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px) scale(1);
+  }
+}
+
+.marquee-light {
+  animation: marquee 2.4s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    background-position: 0 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.win-amount {
+  animation: winAmount 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+@keyframes winAmount {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.bulb {
+  background: radial-gradient(circle, #fff9c4 0%, #fbbf24 45%, #b45309 100%);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.9);
+}
+
+.bulb-on {
+  animation: bulbBlink 1.1s linear infinite;
+}
+
+@keyframes bulbBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- скроллбары ---------- */
+.nice-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.nice-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+.nice-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(#a855f7, #6366f1);
+  border-radius: 8px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
